@@ -23,6 +23,10 @@
 <!-- /TOC -->
 # 1 Introduction 
 
+In order to follow this guide, download this branch https://github.com/Deviad/springdemo.git 
+It will be easier by modifying the code provided in the repo to understand the code and the explanations provided.
+
+
 ## 1.1 About This Guide
 Given my experience in the pit, Oauth2 is one of those topics where people have no clue about what to do and is kind of surrounded by an allure of mystery. 
 I won’t enter too much into the technical details because the web is full of places where you can learn the theory, however I will try also to cover some fundamentals to help those that are new to this topic. 
