@@ -23,7 +23,8 @@
 <!-- /TOC -->
 # 1 Introduction 
 
-In order to follow this guide, download this branch https://github.com/Deviad/springdemo.git 
+In order to follow this guide, clone this repo https://github.com/Deviad/springdemo.git and check out this branch: **feature/configure_jwt_and_oauth2**
+
 It will be easier by modifying the code provided in the repo to understand the code and the explanations provided.
 
 
