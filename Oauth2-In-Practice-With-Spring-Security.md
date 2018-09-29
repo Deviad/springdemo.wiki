@@ -25,7 +25,7 @@
 
 In order to follow this guide, clone this repo https://github.com/Deviad/springdemo.git and check out this branch: **feature/configure_jwt_and_oauth2**
 
-It will be easier by modifying the code provided in the repo to understand the code and the explanations provided.
+It will be easier to understand the code in the repo and the explanations provided if you play with the code as you read this guide.
 
 
 ## 1.1 About This Guide
