@@ -4,7 +4,7 @@
 - [1 Introduction](#1-introduction)
     - [1.1 About This Guide](#11-about-this-guide)
     - [1.2 What is Oauth2?](#12-what-is-oauth2)
-    - [1.3 What problems does Oauth2 solve](#12-what-problems-does-oauth2-solve)
+    - [1.3 What problems does Oauth2 solve](#13-what-problems-does-oauth2-solve)
 - [2 Let's create a User with roles and privileges](#2-lets-create-a-user-with-roles-and-privileges)
     - [2.1 Let's begin with the User](#21-lets-begin-with-the-user)
     - [2.2 Let's create Roles and Privileges](#22-lets-create-roles-and-privileges)
