@@ -1,10 +1,11 @@
+
+# Oauth2 In Practice With Spring Security
 <!-- TOC -->
 
 - [Oauth2 In Practice With Spring Security](#oauth2-in-practice-with-spring-security)
 - [1 Introduction](#1-introduction)
     - [1.1 About This Guide](#11-about-this-guide)
     - [1.2 What is Oauth2?](#12-what-is-oauth2)
-    - [1.3 What problems does Oauth2 solve](#13-what-problems-does-oauth2-solve)
 - [2 Let's create a User with roles and privileges](#2-lets-create-a-user-with-roles-and-privileges)
     - [2.1 Let's begin with the User](#21-lets-begin-with-the-user)
     - [2.2 Let's create Roles and Privileges](#22-lets-create-roles-and-privileges)
@@ -24,23 +25,15 @@
 <!-- /TOC -->
 # 1 Introduction 
 
-In order to follow this guide, clone this repo https://github.com/Deviad/springdemo.git and check out this branch: **feature/configure_jwt_and_oauth2**
-
-It will be easier to understand the code in the repo and the explanations provided if you play with the code as you read this guide.
-
-
 ## 1.1 About This Guide
 Given my experience in the pit, Oauth2 is one of those topics where people have no clue about what to do and is kind of surrounded by an allure of mystery. 
 I won’t enter too much into the technical details because the web is full of places where you can learn the theory, however I will try also to cover some fundamentals to help those that are new to this topic. 
 The focus of this guide is on a particular case: an enterprise application with “password grant” which needs to authenticate a user via his credentials and return a Javascript Web Token. 
 ## 1.2 What is Oauth2? 
 Oauth2 is an industry standard protocol for authorisation, which basically means that it checks if you have access or not to a resource in the first place. Oauth2 per se does not do any authentication checks, id est it does not verify the identity of a user. 
-## 1.3 What problems does Oauth2 solve?
-Oauth2 main purpose is to allow users to authenticate on your app from third party applications.
-
-However with the raise of Micro-service Architecture and the lack of definitive standard set in the stone, for example with regard to JSON responses, programmers find it useful to have some points of reference set in the stone.
-
-In fact, by using the “password grant” type of authorisation, the user will have to verify his identity through username and password.  In exchange, the server, if the data provided are correct, will return a Javascript Web Token that is compliant, obviously, with the Oauth2 standard. This means that it’s something set in the stone. You can add some custom information to it anyways if you like. 
+What problems does Oauth2 solve?
+Oauth2 main purpose is to allow third party applications to login through your app. 
+However with the raise of Micro-service Architecture and the lack of definitive standard set in the stone for example with regard to JSON responses, programmers find it useful to have some points of reference set in the stone. In fact, by using the “password grant” type of authorisation the user will have to verify his identity through username and password.  In exchange, the server, if the data provided are correct, will return a Javascript Web Token that is compliant, obviously, with the Oauth2 standards. This means that it’s something set in the stone. You can add some custom information to it anyways if you like. 
 Also, the method used to return the JWT the first time, and the way how to send the token bearer are already set, allowing to take off your shoulders a few architectural responsibilities.
 In this guide I will use the Spring Security implementation because it’s something tested, publicly available and sound. 
 There’s another approach, anyways, which is using AspectJ and create a JWT filter, but it has the disadvantage that you have to create Unit Tests for it, and if more experienced developers come on board on your project, chances are that they have some degree of experience with Spring Security already. [Link to my project which uses Aspect J](https://github.com/Deviad/springfood)
@@ -661,7 +654,8 @@ public class OAuth2AuthorizationServerConfig extends AuthorizationServerConfigur
 
 ```
 @Configuration
-@EnableWebSecurity
+@Order(SecurityProperties.DEFAULT_FILTER_ORDER-1)
+
 //@ComponentScan("com.example.springdemo.security")
 
 public class SecurityConfig extends WebSecurityConfigurerAdapter {
@@ -681,26 +675,12 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 
     @Override
     protected void configure(final HttpSecurity http) throws Exception {
-//
-//        http.requestMatchers()
-//                .antMatchers("/login")
-//                .antMatchers("/api/**")
-//                .antMatchers("/admin")
-//                .and()
-//                .authorizeRequests()
-//                .anyRequest()
-//                .access("#oauth2.clientHasAnyRole('ADMIN')")
-//                .and().formLogin().permitAll()
-//                .and().csrf().disable();
-
         http.authorizeRequests()
-                .antMatchers("/login").permitAll()
+                .antMatchers("/login/**").permitAll()
                 .antMatchers("/api/**").permitAll()
                 .antMatchers("/admin").hasRole("ADMIN")
-                .anyRequest().authenticated()
-                .and().formLogin().permitAll()
-                .and().csrf().disable();
-
+                .and().formLogin()
+                .and().csrf().and().httpBasic().disable();
     }
 
     @Bean
@@ -723,8 +703,9 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
     }
 }
 ```
-In this file we want to configure Spring Security so that WebSecurityConfigurerAdapter does not interfere with AuthorizationServerConfigurerAdapter. Here we have added also a PasswordEncoder which is used when a new user wants to create a new account.
+In this file we want to configure Spring Security so that WebSecurityConfigurerAdapter does not interfere with AuthorizationServerConfigurerAdapter. Here we have added also a PasswordEncoder which is used when a new user wants to create a new account. Here you can find the link to this project.
 
 Finally here is an image that shows you how to use postman to obtain a token and test if everything is working.
 I will update this repository as I find out new things. 
-![Postman example](http://bit.ly/2IpCIzw)
+
+ ![alt text](http://bit.ly/2xPdNB8 "Postman example")
