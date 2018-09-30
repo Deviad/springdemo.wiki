@@ -36,7 +36,8 @@ The focus of this guide is on a particular case: an enterprise application with 
 ## 1.2 What is Oauth2? 
 Oauth2 is an industry standard protocol for authorisation, which basically means that it checks if you have access or not to a resource in the first place. Oauth2 per se does not do any authentication checks, id est it does not verify the identity of a user. 
 ## 1.3 What problems does Oauth2 solve?
-Oauth2 main purpose is to allow third party applications to login through your app. 
+Oauth2 main purpose is to allow users to authenticate on your app from third party applications.
+
 However with the raise of Micro-service Architecture and the lack of definitive standard set in the stone, for example with regard to JSON responses, programmers find it useful to have some points of reference set in the stone.
 
 In fact, by using the “password grant” type of authorisation the user will have to verify his identity through username and password.  In exchange, the server, if the data provided are correct, will return a Javascript Web Token that is compliant, obviously, with the Oauth2 standard. This means that it’s something set in the stone. You can add some custom information to it anyways if you like. 
