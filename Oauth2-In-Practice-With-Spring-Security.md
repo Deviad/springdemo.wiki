@@ -4,6 +4,7 @@
 - [1 Introduction](#1-introduction)
     - [1.1 About This Guide](#11-about-this-guide)
     - [1.2 What is Oauth2?](#12-what-is-oauth2)
+    - [1.3 What problems does Oauth2 solve](#12-what-problems-does-oauth2-solve)
 - [2 Let's create a User with roles and privileges](#2-lets-create-a-user-with-roles-and-privileges)
     - [2.1 Let's begin with the User](#21-lets-begin-with-the-user)
     - [2.2 Let's create Roles and Privileges](#22-lets-create-roles-and-privileges)
@@ -34,7 +35,7 @@ I won’t enter too much into the technical details because the web is full of p
 The focus of this guide is on a particular case: an enterprise application with “password grant” which needs to authenticate a user via his credentials and return a Javascript Web Token. 
 ## 1.2 What is Oauth2? 
 Oauth2 is an industry standard protocol for authorisation, which basically means that it checks if you have access or not to a resource in the first place. Oauth2 per se does not do any authentication checks, id est it does not verify the identity of a user. 
-What problems does Oauth2 solve?
+# 1.3 What problems does Oauth2 solve?
 Oauth2 main purpose is to allow third party applications to login through your app. 
 However with the raise of Micro-service Architecture and the lack of definitive standard set in the stone for example with regard to JSON responses, programmers find it useful to have some points of reference set in the stone. In fact, by using the “password grant” type of authorisation the user will have to verify his identity through username and password.  In exchange, the server, if the data provided are correct, will return a Javascript Web Token that is compliant, obviously, with the Oauth2 standards. This means that it’s something set in the stone. You can add some custom information to it anyways if you like. 
 Also, the method used to return the JWT the first time, and the way how to send the token bearer are already set, allowing to take off your shoulders a few architectural responsibilities.
