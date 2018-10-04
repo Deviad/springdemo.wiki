@@ -708,4 +708,4 @@ In this file we want to configure Spring Security so that WebSecurityConfigurerA
 Finally here is an image that shows you how to use postman to obtain a token and test if everything is working.
 I will update this repository as I find out new things. 
 
- ![alt text](http://bit.ly/2xPdNB8 "Postman example")
+![alt text](http://bit.ly/2xPdNB8 "Postman example")
